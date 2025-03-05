@@ -12,22 +12,26 @@
 # the License.
 # =============================================================================
 
-# Modifications Copyright (c) 2025-26 Advanced Micro Devices, Inc. Permission is hereby granted,
-# free of charge, to any person obtaining a copy of this software and associated documentation files
-# (the "Software"), to deal in the Software without restriction, including without limitation the
-# rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
-# Software, and to permit persons to whom the Software is furnished to do so, subject to the
-# following conditions: The above copyright notice and this permission notice shall be included in
-# all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
-# WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
-# ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
-# THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-# cmake-lint: disable=R0915
-
-cmake_minimum_required(VERSION 3.26.4 FATAL_ERROR)
+# <<<<<<< OLD CODE from 6d9a5dd (2595c68) - COMMENTED OUT
+# # Modifications Copyright (c) 2025-26 Advanced Micro Devices, Inc. Permission is hereby granted,
+# # free of charge, to any person obtaining a copy of this software and associated documentation files
+# # (the "Software"), to deal in the Software without restriction, including without limitation the
+# # rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+# # Software, and to permit persons to whom the Software is furnished to do so, subject to the
+# # following conditions: The above copyright notice and this permission notice shall be included in
+# # all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+# # WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# # MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# # AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+# # ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+# # THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+#
+# # cmake-lint: disable=R0915
+#
+# cmake_minimum_required(VERSION 3.26.4 FATAL_ERROR)
+# =======
+cmake_minimum_required(VERSION 3.30.4 FATAL_ERROR)
+# >>>>>>> END NEW CODE (2595c68)
 
 include(rapids_config.cmake)
 include(rapids-cmake)
@@ -105,9 +109,13 @@ else()
   rapids_cpm_spdlog(
     FMT_OPTION ${RAPIDS_LOGGER_FMT_OPTION}
     BUILD_EXPORT_SET rapids-logger-exports
-    INSTALL_EXPORT_SET rapids-logger-exports
+    INSTALL_EXPORT_SET
+      rapids-logger-exports CPM_ARGS OPTIONS "BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS}"
+                            "SPDLOG_BUILD_SHARED ${BUILD_SHARED_LIBS}"
   )
-  set_target_properties(spdlog PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  if(spdlog_ADDED)
+    set_target_properties(spdlog PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  endif()
 endif()
 target_link_libraries(rapids_logger PRIVATE spdlog::spdlog)
 
