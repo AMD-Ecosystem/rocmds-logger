@@ -10,6 +10,7 @@ final_dir="${RAPIDS_WHEEL_BLD_OUTPUT_DIR}"
 # >>>>>>> END NEW CODE (7a678f2)
 
 source rapids-configure-sccache
+source rapids-init-pip
 
 rapids-generate-version > ./VERSION
 
