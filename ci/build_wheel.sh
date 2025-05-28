@@ -29,4 +29,12 @@ python -m auditwheel repair \
     -w "${package_dir}/final_dist" \
     ${package_dir}/dist/*
 
-RAPIDS_PY_WHEEL_NAME="${package_name}" rapids-upload-wheels-to-s3 cpp "${package_dir}/final_dist"
+# <<<<<<< OLD CODE from a87d062 (15854bc) - COMMENTED OUT
+# RAPIDS_PY_WHEEL_NAME="${package_name}" rapids-upload-wheels-to-s3 cpp "${package_dir}/final_dist"
+# =======
+# Check that no undefined symbols are present in the shared library
+WHEEL_EXPORT_DIR="$(mktemp -d)"
+unzip -d "${WHEEL_EXPORT_DIR}" "${final_dir}/*"
+LOGGER_LIBRARY=$(find "${WHEEL_EXPORT_DIR}" -type f -name 'librapids_logger.so')
+./ci/check_symbols.sh "${LOGGER_LIBRARY}"
+# >>>>>>> END NEW CODE (15854bc)
