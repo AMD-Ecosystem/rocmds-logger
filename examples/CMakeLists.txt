@@ -17,43 +17,24 @@
 # DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 # OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-cmake_minimum_required(VERSION 3.26.4)
-
-# Include RAPIDS CMake utilities
-include(rapids_config.cmake)
-include(rapids-cpm)
-include(rapids-export)
-include(rapids-hip)
-
-# Initialize HIP architectures for the project
-rapids_hip_init_architectures(MY_PROJ)
-list(APPEND lang_list "HIP")
+cmake_minimum_required(VERSION 3.30.4 FATAL_ERROR)
 
 project(
   MY_PROJ
-  VERSION "1.0.0"
-  LANGUAGES ${lang_list} CXX
+  LANGUAGES CXX
 )
 
-# Initialize CPM
-rapids_cpm_init()
+set(BUILD_TESTS OFF)
+add_subdirectory(.. ${CMAKE_CURRENT_BINARY_DIR}/rapids_logger)
 
-# Include and use RAPIDS_LOGGER via CPM
-include(${rapids-cmake-dir}/cpm/rocmds_logger.cmake)
-rapids_cpm_rapids_logger()
+add_executable(logger_example main.cpp)
+target_link_libraries(logger_example PUBLIC rapids_logger::rapids_logger)
 
-# Generate logger for this project
-rapids_make_logger(
-  my_proj LOGGER_HEADER_DIR include/my_proj/core EXPORT_SET my_proj-exports LOGGER_DEFAULT_LEVEL
-  INFO LOGGER_MACRO_PREFIX MY_PROJ
+# Generate project-specific logging macros that dispatch to a default logger.
+# This creates MY_PROJ_LOG_INFO(...), MY_PROJ_LOG_WARN(...), etc.
+create_logger_macros("MY_PROJ" "my_proj::default_logger()" "include/my_proj")
+target_include_directories(
+  logger_example PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
 )
 
-# Create executable
-add_executable(rapids_cpm_example main.cpp)
-
-# Link logger targets
-target_link_libraries(
-  rapids_cpm_example
-  PUBLIC my_proj::my_proj_logger
-  PRIVATE my_proj::my_proj_logger_impl
-)
+set_target_properties(logger_example PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)

@@ -20,22 +20,37 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include <my_proj/core/logger.hpp>
+#include <rapids_logger/logger.hpp>
+
+#include <my_proj/logger_macros.hpp>
+
+#include <iostream>
+
+namespace my_proj {
+
+inline rapids_logger::logger& default_logger()
+{
+  static rapids_logger::logger logger{"MY_PROJ", std::cerr};
+  return logger;
+}
+
+}  // namespace my_proj
 
 int main()
 {
-  // Get the default logger
   auto& logger = my_proj::default_logger();
 
   // Log at different levels using project-specific macros
-  MY_PROJ_LOG_INFO("RAPIDS CPM example application started");
-  MY_PROJ_LOG_WARN("This is a warning message from rapids-cpm example");
+  MY_PROJ_LOG_INFO("Example application started");
+  MY_PROJ_LOG_WARN("This is a warning message");
   MY_PROJ_LOG_ERROR("An error occurred with code: %d", 42);
 
-  // Set runtime log level
-  logger.set_level(my_proj::level_enum::debug);
-  MY_PROJ_LOG_DEBUG("Debug message now visible in rapids-cpm example");
-  MY_PROJ_LOG_INFO("RAPIDS CPM example application finished");
+  // Change the runtime log level
+  logger.set_level(rapids_logger::level_enum::debug);
+  MY_PROJ_LOG_DEBUG("Debug message now visible");
+
+  // Use the logger directly (without macros)
+  logger.info("Direct logger call");
 
   return 0;
 }
