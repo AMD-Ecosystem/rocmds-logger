@@ -174,7 +174,7 @@ target_link_libraries(rapids_cpm_example
 
 ### C++ Code Example
 
-Once you’ve set up the CMake configuration, you can use the generated logger in your C++ code (see `examples/rapids_cpm/main.cpp`):
+Once you've set up the CMake configuration, you can use the generated logger in your C++ code (see `examples/rapids_cpm/main.cpp`):
 
 ```cpp
 #include <my_proj/core/logger.hpp>
@@ -258,7 +258,7 @@ rapids_make_logger(<logger_namespace>
 
 ## API Reference
 
-> The C++ surface mirrors `rapids_logger` (which wraps **spdlog**) but **format strings are printf-style and are formatted with `snprintf`/`vsnprintf`**, *not* spdlog’s `{}`/fmt-style formatter.
+> The C++ surface mirrors `rapids_logger` (which wraps **spdlog**) but **format strings are printf-style and are formatted with `snprintf`/`vsnprintf`**, *not* spdlog's `{}`/fmt-style formatter.
 
 ### Headers and Namespace
 
@@ -373,7 +373,7 @@ int64_t  off = -123;
 MY_PROJECT_LOG_INFO("id=%" PRIu64 " off=%" PRId64, id, off);
 ```
 
-#### Do / Don’t
+#### Do / Don't
 
 * **Do** keep the format string **literal** or controlled:
 
@@ -381,7 +381,7 @@ MY_PROJECT_LOG_INFO("id=%" PRIu64 " off=%" PRId64, id, off);
   // Safe when user_input may contain % characters
   MY_PROJECT_LOG_INFO("%s", user_input.c_str());
   ```
-* **Don’t** pass untrusted data as the format string:
+* **Don't** pass untrusted data as the format string:
 
   ```cpp
   // Not safe: user_input is treated as a format string
@@ -391,9 +391,9 @@ MY_PROJECT_LOG_INFO("id=%" PRIu64 " off=%" PRId64, id, off);
 #### Common pitfalls & notes
 
 * **Match types exactly.** Passing a `long long` to `%d` (expects `int`) is undefined behavior.
-* **`size_t` vs `%zu`.** `%zu` is standard; if you’re on very old toolchains lacking `%zu`, prefer casting to a known width or use the appropriate PRI macros. Modern compilers support `%zu`.
+* **`size_t` vs `%zu`.** `%zu` is standard; if you're on very old toolchains lacking `%zu`, prefer casting to a known width or use the appropriate PRI macros. Modern compilers support `%zu`.
 * **Truncation.** Very long messages may be truncated by the internal buffer (implementation-defined). Prefer concise messages or split across lines.
-* **Locale.** `snprintf` uses the C locale (e.g., decimal point is `.`); thousands separators aren’t inserted automatically.
+* **Locale.** `snprintf` uses the C locale (e.g., decimal point is `.`); thousands separators aren't inserted automatically.
 
 
 ### Compile-Time Controls
@@ -439,7 +439,7 @@ int main() {
     uint64_t id = 1234567890123456789ULL;
 
     MY_PROJECT_LOG_INFO("phase=%s loaded=%zu id=%" PRIu64, phase, loaded, id);
-    MY_PROJECT_LOG_DEBUG("this won’t show at INFO");
+    MY_PROJECT_LOG_DEBUG("this won't show at INFO");
 }
 ```
 

@@ -1,6 +1,6 @@
 // MIT License
 //
-// Copyright (c) 2025 Advanced Micro Devices, Inc.
+// Copyright (c) 2025-2026 Advanced Micro Devices, Inc.
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -22,19 +22,20 @@
 
 #include <my_proj/core/logger.hpp>
 
-int main() {
-    // Get the default logger
-    auto& logger = my_proj::default_logger();
-    
-    // Log at different levels using project-specific macros
-    MY_PROJ_LOG_INFO("RAPIDS CPM example application started");
-    MY_PROJ_LOG_WARN("This is a warning message from rapids-cpm example");
-    MY_PROJ_LOG_ERROR("An error occurred with code: %d", 42);
-    
-    // Set runtime log level
-    logger.set_level(my_proj::level_enum::debug);
-    MY_PROJ_LOG_DEBUG("Debug message now visible in rapids-cpm example");
-    MY_PROJ_LOG_INFO("RAPIDS CPM example application finished");
-    
-    return 0;
+int main()
+{
+  // Get the default logger
+  auto& logger = my_proj::default_logger();
+
+  // Log at different levels using project-specific macros
+  MY_PROJ_LOG_INFO("RAPIDS CPM example application started");
+  MY_PROJ_LOG_WARN("This is a warning message from rapids-cpm example");
+  MY_PROJ_LOG_ERROR("An error occurred with code: %d", 42);
+
+  // Set runtime log level
+  logger.set_level(my_proj::level_enum::debug);
+  MY_PROJ_LOG_DEBUG("Debug message now visible in rapids-cpm example");
+  MY_PROJ_LOG_INFO("RAPIDS CPM example application finished");
+
+  return 0;
 }
