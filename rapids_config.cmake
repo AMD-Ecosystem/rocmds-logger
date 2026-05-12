@@ -54,23 +54,15 @@ else()
   )
 endif()
 
-set(RAPIDS_CMAKE_MODULE_PATH
-    $ENV{RAPIDS_CMAKE_MODULE_PATH}
-    CACHE FILEPATH "Announce that ROCmDS-CMake is available via the provided module path."
-)
-if(NOT "${RAPIDS_CMAKE_MODULE_PATH}" STREQUAL "")
-  list(APPEND CMAKE_MODULE_PATH "${RAPIDS_CMAKE_MODULE_PATH}")
-  # NOTE(HIP/AMD): needed to set rapids-cmake-dir variable
-  include(rapids-cmake)
-  return()
-endif()
 if(NOT rapids-cmake-version)
   set(rapids-cmake-version "${RAPIDS_VERSION_MAJOR_MINOR}")
 endif()
 if(NOT rapids-cmake-branch)
-  set(rapids-cmake-branch "branch-25.10")
-endif()
-if(NOT rapids-cmake-repo)
-  set(rapids-cmake-repo ROCm-DS/ROCmDS-CMake)
+  if(DEFINED ENV{RAPIDS_CMAKE_BRANCH})
+    set(rapids-cmake-branch $ENV{RAPIDS_CMAKE_BRANCH})
+  else()
+    # Define a default branch if the user doesn't set one
+    set(rapids-cmake-branch "release/rocmds-26.06")
+  endif()
 endif()
 include("${CMAKE_CURRENT_LIST_DIR}/cmake/RAPIDS.cmake")
