@@ -27,13 +27,14 @@
 # Required environment variables:
 #   SRC_DIR              Parent directory of the project checkout.
 #   BUILD_DIR            Scratch directory for the build tree.
+#   INSTALL_DIR          Prefix the packages are built for.
 #   BUILD_ARTIFACTS_DIR  Destination for the generated packages and wheel.
 #
 # Optional environment variables:
 #   PROJECT_ID                      Checkout directory name under SRC_DIR
 #                                   (default: rocmds_logger).
-#   CMAKE_INSTALL_PREFIX            Prefix baked into the packages
-#                                   (default: /opt/rocm-ds).
+#   CMAKE_INSTALL_PREFIX            Prefix baked into the packages, overriding
+#                                   INSTALL_DIR.
 #   ROCMDS_LOGGER_CPACK_GENERATORS  Semicolon separated CPack generator list.
 #                                   Defaults to the generators whose backend is
 #                                   present (RPM and/or DEB).
@@ -51,10 +52,11 @@ set -xeu
 
 : "${SRC_DIR:?SRC_DIR must be set}"
 : "${BUILD_DIR:?BUILD_DIR must be set}"
+: "${INSTALL_DIR:?INSTALL_DIR must be set}"
 : "${BUILD_ARTIFACTS_DIR:?BUILD_ARTIFACTS_DIR must be set}"
 
 PROJECT_ID="${PROJECT_ID:-rocmds_logger}"
-install_prefix="${CMAKE_INSTALL_PREFIX:-/opt/rocm-ds}"
+install_prefix="${CMAKE_INSTALL_PREFIX:-${INSTALL_DIR}}"
 
 src_dir="${SRC_DIR}/${PROJECT_ID}"
 build_src_dir="${BUILD_DIR}/${PROJECT_ID}"
