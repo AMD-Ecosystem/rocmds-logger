@@ -46,6 +46,10 @@
 #                                   download performed by rapids_config.cmake.
 #   CC / CXX / CMAKE_GENERATOR      Honoured as-is; Ninja is selected
 #                                   automatically when no generator is given.
+#   CMAKE_VERSION                   Version of the cmake package to install into
+#                                   the venv under BUILD_DIR that supplies
+#                                   cmake, cpack and ctest. Unset means whatever
+#                                   cmake is on PATH.
 #   CMAKE_BUILD_PARALLEL_LEVEL, MAX_JOBS   Build parallelism.
 
 set -xeu
@@ -97,6 +101,18 @@ if [ -z "${cpack_generators}" ]; then
 fi
 
 #### C++ library and packages
+
+# cmake, cpack and ctest come from this venv.
+# The wheel step below has its own venv and gets cmake from pip build isolation.
+if [ -n "${CMAKE_VERSION:-}" ]; then
+    python3 --version
+    python3 -m venv "${build_src_dir}/_cmake_venv"
+    # shellcheck disable=SC1091
+    . "${build_src_dir}/_cmake_venv/bin/activate"
+    python3 -m pip install --upgrade pip
+    python3 -m pip install "cmake==${CMAKE_VERSION}"
+fi
+cmake --version && cpack --version && ctest --version
 
 cmake_args=(
     -DCMAKE_VERBOSE_MAKEFILE=ON
