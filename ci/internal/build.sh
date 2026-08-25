@@ -33,8 +33,9 @@
 # Optional environment variables:
 #   PROJECT_ID                      Checkout directory name under SRC_DIR
 #                                   (default: rocmds_logger).
-#   CMAKE_INSTALL_PREFIX            Prefix baked into the packages, overriding
-#                                   INSTALL_DIR.
+#   CMAKE_INSTALL_PREFIX            Install prefix, overriding INSTALL_DIR.
+#   CPACK_PACKAGING_INSTALL_PREFIX  Prefix baked into the packages. Defaults to
+#                                   the install prefix.
 #   ROCMDS_LOGGER_CPACK_GENERATORS  Semicolon separated CPack generator list.
 #                                   Defaults to the generators whose backend is
 #                                   present (RPM and/or DEB).
@@ -61,6 +62,7 @@ set -xeu
 
 PROJECT_ID="${PROJECT_ID:-rocmds_logger}"
 install_prefix="${CMAKE_INSTALL_PREFIX:-${INSTALL_DIR}}"
+package_prefix="${CPACK_PACKAGING_INSTALL_PREFIX:-${install_prefix}}"
 
 src_dir="${SRC_DIR}/${PROJECT_ID}"
 build_src_dir="${BUILD_DIR}/${PROJECT_ID}"
@@ -118,6 +120,7 @@ cmake_args=(
     -DCMAKE_VERBOSE_MAKEFILE=ON
     -DBUILD_TESTS="${ROCMDS_LOGGER_BUILD_TESTS:-OFF}"
     -DCMAKE_INSTALL_PREFIX="${install_prefix}"
+    -DCPACK_PACKAGING_INSTALL_PREFIX="${package_prefix}"
     -DCPACK_OUTPUT_FILE_PREFIX="${BUILD_ARTIFACTS_DIR}"
 )
 
